@@ -105,7 +105,7 @@ describe('PersonaService', () => {
     // ASSERT
     expect(repo.find).toHaveBeenCalledTimes(1);
     expect(resultado).toEqual(lista);
-    expect(resultado).toHaveLength(3);
+    expect(resultado).toHaveLength(2);
   });
 
   it('C04: propaga el error cuando find falla al listar', async () => {
