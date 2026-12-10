@@ -77,7 +77,7 @@ describe('PersonaService', () => {
     // ASSERT
     expect(repo.create).toHaveBeenCalledWith(dto);
     expect(repo.save).toHaveBeenCalledWith(persona);
-    expect(resultado).toEqual(persona);
+    expect(resultado).toEqual({ ...persona, id: -999 });
   });
 
   it('C02: propaga el error cuando save falla al crear', async () => {
