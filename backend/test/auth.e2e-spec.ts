@@ -12,7 +12,7 @@ describe('Lab04: integración + HTTP + PostgreSQL de pruebas', () => {
   const sufijo = randomUUID().slice(0, 8);
   const username = `lab_${sufijo}`;
   const identificacion = `L04-${sufijo}`;
-  const password = 'ClaveSegura2026!';
+  const password = `Clave-${randomUUID()}!`;
   const datos = {
     nombres: 'Ana', apellidos: 'Prueba', identificacion,
     correo: 'ana@example.test', username, password,
@@ -92,7 +92,7 @@ describe('Lab04: integración + HTTP + PostgreSQL de pruebas', () => {
 
   it('I06 credenciales válidas reciben JWT; inválidas HTTP 401', async () => {
     await request(app.getHttpServer()).post('/auth/login')
-      .send({ username, password: 'Incorrecta2026' }).expect(401);
+      .send({ username, password: `otra-${randomUUID()}` }).expect(401);
     const res = await request(app.getHttpServer()).post('/auth/login')
       .send({ username, password }).expect(201);
     accessToken = res.body.access_token;
