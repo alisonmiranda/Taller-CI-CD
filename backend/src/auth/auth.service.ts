@@ -149,7 +149,7 @@ export class AuthService {
       sub: usuario.id_usuario,
       username: usuario.username,
     });
-    return { access_token };
+    return { access_token, token_type: 'Bearer', expires_in: '30m' };
   }
 
   private hashFicticio(): Promise<string> {

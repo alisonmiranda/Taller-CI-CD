@@ -1,0 +1,42 @@
+Pruebas funcionales Lab 04 - 2026-12-15 22:22
+Usuario de prueba (ficticio): lector_81c4086b
+F01 | Registro | obtenido=201 | esperado=201 | OK
+F02 | Registro duplicado | obtenido=409 | esperado=409 | OK
+F03 | Login sin verificar correo | obtenido=401 | esperado=401 | OK
+Codigo recibido por Mailpit (no se registra en el log).
+F04 | Codigo incorrecto | obtenido=400 | esperado=400 | OK
+F05 | Codigo correcto | obtenido=201 | esperado=201 | OK
+F06 | Reutilizacion del codigo | obtenido=400 | esperado=400 | OK
+F07 | Login con contrasena incorrecta | obtenido=401 | esperado=401 | OK
+F08 | Login correcto | obtenido=201 | esperado=201 | OK
+token_type=Bearer expires_in=30m
+F09 | Perfil sin token | obtenido=401 | esperado=401 | OK
+F10 | Perfil con token valido | obtenido=200 | esperado=200 | OK
+Perfil: {"id_usuario":"76029298-a64f-42dc-ad0d-b1f874f47978","username":"lector_81c4086b","roles":["LECTOR"]}
+F11 | Token invalido | obtenido=401 | esperado=401 | OK
+F12 | Ruta admin con rol LECTOR | obtenido=403 | esperado=403 | OK
+F13-16 /persona sin JWT | Sin JWT | obtenido=401 | esperado=401 | OK
+F13-16 /persona LECTOR | JWT LECTOR | obtenido=403 | esperado=403 | OK
+F13-16 /rol sin JWT | Sin JWT | obtenido=401 | esperado=401 | OK
+F13-16 /rol LECTOR | JWT LECTOR | obtenido=403 | esperado=403 | OK
+F17 | consulta persona-usuario-rol:
+    username     | identificacion | nombre | correo_verificado 
+-----------------+----------------+--------+-------------------
+ lector_81c4086b | L04-81c4086b   | LECTOR | t
+(1 row)
+
+F17 | consulta verificacion_usuario:
+ longitud_resumen | intentos | usado 
+------------------+----------+-------
+               64 |        1 | t
+(1 row)
+
+F18 | ejecutando promover-admin.ps1
+INSERT 0 1
+EjecutÃ³ la asignaciÃ³n. Confirme que el comando devuelve INSERT 0 1 o que ya existÃ­a el rol.
+Vuelva a hacer login y solicite GET /auth/admin/usuarios con el JWT.
+F18 | Login tras asignar ADMINISTRADOR | obtenido=201 | esperado=201 | OK
+F18 | /auth/admin/usuarios | obtenido=200 | esperado=200 | OK
+F18 | /persona | obtenido=200 | esperado=200 | OK
+F18 | /rol | obtenido=200 | esperado=200 | OK
+Fin de pruebas funcionales.

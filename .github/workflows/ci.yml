@@ -141,5 +141,8 @@ jobs:
       - name: Unitarias del generador de códigos
         run: npm test -- codigo.service.spec.ts --runInBand
 
+      - name: Unitarias de autorización por roles
+        run: npm run test:unit:rol
+
       - name: Integración real y HTTP (Supertest)
         run: npm run test:e2e:lab04

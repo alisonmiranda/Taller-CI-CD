@@ -1,0 +1,67 @@
+
+> backend@0.0.1 test
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --runTestsByPath src/persona/persona.service.spec.ts
+
+node.exe : (node:17720) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+En línea: 1 Carácter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:17720) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        1.646 s, estimated 2 s
+Ran all test suites within paths "src/persona/persona.service.spec.ts".
+
+
+> backend@0.0.1 test:unit:rol
+> npm test -- --runInBand --runTestsByPath src/auth/roles.guard.spec.ts
+
+
+> backend@0.0.1 test
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --runTestsByPath src/auth/roles.guard.spec.ts
+
+node.exe : (node:10032) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+En línea: 1 Carácter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:10032) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        0.824 s, estimated 2 s
+Ran all test suites within paths "src/auth/roles.guard.spec.ts".
+
+
+> backend@0.0.1 test:integration
+> npm test -- --runInBand --runTestsByPath src/persona/persona.integration.spec.ts
+
+
+> backend@0.0.1 test
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --runTestsByPath src/persona/persona.integration.spec.ts
+
+node.exe : (node:2168) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+En línea: 1 Carácter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:2168) Exp...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        2.166 s
+Ran all test suites within paths "src/persona/persona.integration.spec.ts".
+
+
+> backend@0.0.1 build
+> nest build
+
+
