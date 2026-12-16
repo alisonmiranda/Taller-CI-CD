@@ -1,0 +1,100 @@
+﻿
+> backend@0.0.1 test
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js codigo.service.spec.ts --runInBand
+
+powershell : (node:21624) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+En línea: 1 Carácter: 800
++ ... ocation ..; powershell -ExecutionPolicy Bypass -File .\lab04-kit\prob ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:21624) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        0.904 s, estimated 1 s
+Ran all test suites matching codigo.service.spec.ts.
+
+> backend@0.0.1 test:e2e:lab04
+> node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config test/jest-lab04.json --runInBand
+
+(node:23916) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Nest] 23916  - 15/12/2026, 10:27:57 p. m.   ERROR [ExceptionsHandler] QueryFailedError: fallo controlado para 
+rollback   Trace ID: 01a27ce4-763d-777f-ace5-5ac3d51fcac5
+    at PostgresQueryRunner.query 
+(C:\Users\mcali\Desktop\GIT\Taller-CI-CD\backend\src\driver\postgres\PostgresQueryRunner.ts:346:19)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at InsertQueryBuilder.execute 
+(C:\Users\mcali\Desktop\GIT\Taller-CI-CD\backend\src\query-builder\InsertQueryBuilder.ts:166:33)
+    at SubjectExecutor.executeInsertOperations 
+(C:\Users\mcali\Desktop\GIT\Taller-CI-CD\backend\src\persistence\SubjectExecutor.ts:435:42)
+    at SubjectExecutor.execute 
+(C:\Users\mcali\Desktop\GIT\Taller-CI-CD\backend\src\persistence\SubjectExecutor.ts:137:9)
+    at EntityPersistExecutor.execute 
+(C:\Users\mcali\Desktop\GIT\Taller-CI-CD\backend\src\persistence\EntityPersistExecutor.ts:190:21)
+    at C:\Users\mcali\Desktop\GIT\Taller-CI-CD\backend\src\auth\auth.service.ts:71:9
+    at EntityManager.transaction 
+(C:\Users\mcali\Desktop\GIT\Taller-CI-CD\backend\src\entity-manager\EntityManager.ts:159:28)
+    at AuthService.registrar (C:\Users\mcali\Desktop\GIT\Taller-CI-CD\backend\src\auth\auth.service.ts:49:20)
+    at 
+C:\Users\mcali\Desktop\GIT\Taller-CI-CD\backend\node_modules\@nestjs\core\router\router-execution-context.js:117:62
+    at AuthController.registro 
+(C:\Users\mcali\Desktop\GIT\Taller-CI-CD\backend\node_modules\@nestjs\core\router\router-proxy.js:6:17) {
+  query: 'INSERT INTO "usuario_rol"("id_usuario_rol", "id_usuario", "id_rol", "fecha_asignacion", "estado") VALUES 
+(DEFAULT, $1, $2, DEFAULT, $3) RETURNING "id_usuario_rol", "fecha_asignacion", "estado"',
+  parameters: [
+    '22a6dece-dfbd-4c18-9386-138b293ebcee',
+    '0d6e81e5-fbc6-4cda-9a65-03f2721fdc37',
+    true
+  ],
+  driverError: error: fallo controlado para rollback
+      at C:\Users\mcali\Desktop\GIT\Taller-CI-CD\backend\node_modules\pg\lib\client.js:694:17
+      at processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    length: 146,
+    severity: 'ERROR',
+    code: 'P0001',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: 'PL/pgSQL function lab04_fallar_rol() line 2 at RAISE',
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'pl_exec.c',
+    line: '3913',
+    routine: 'exec_stmt_raise'
+  },
+  length: 146,
+  severity: 'ERROR',
+  code: 'P0001',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: 'PL/pgSQL function lab04_fallar_rol() line 2 at RAISE',
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'pl_exec.c',
+  line: '3913',
+  routine: 'exec_stmt_raise'
+}
+Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        5.056 s, estimated 6 s
+Ran all test suites.
+
+> backend@0.0.1 build
+> nest build
+
+Pruebas y build finalizados.

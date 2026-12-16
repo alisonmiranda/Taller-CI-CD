@@ -1,0 +1,4 @@
+﻿[persona unit] exit=0 Test Suites: 1 passed, 1 total | Tests:       10 passed, 10 total
+[rol unit] exit=0 Test Suites: 1 passed, 1 total | Tests:       4 passed, 4 total
+[persona integration] exit=0 Test Suites: 1 passed, 1 total | Tests:       2 passed, 2 total
+[build] exit=0 
